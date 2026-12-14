@@ -94,27 +94,9 @@ export const TabletFiller: React.FC<TabletFillerProps> = ({
   const [lockClickCount, setLockClickCount] = useState<number>(0);
   const lockTimerRef = useRef<NodeJS.Timeout | null>(null);
 
-  // Main page UI language (PL / ENG)
-  const [lang, setLang] = useState<'PL' | 'ENG'>(() => {
-    try {
-      const stored = localStorage.getItem('adal_ui_lang');
-      if (stored === 'ENG' || stored === 'PL') return stored;
-    } catch {
-      // ignore
-    }
-    return 'PL';
-  });
-
-  const handleToggleLang = (newLang: 'PL' | 'ENG') => {
-    setLang(newLang);
-    try {
-      localStorage.setItem('adal_ui_lang', newLang);
-    } catch {
-      // ignore
-    }
-  };
-
-  const isEng = lang === 'ENG';
+  // Fixed UI language for ENG version
+  const lang: 'PL' | 'ENG' = 'ENG';
+  const isEng = true;
 
   // Modals state
   const [isEmailModalOpen, setIsEmailModalOpen] = useState(false);
@@ -226,7 +208,11 @@ export const TabletFiller: React.FC<TabletFillerProps> = ({
       else blank[f.id] = '';
     });
     setValues(blank);
-    setSaveSuccessMessage('Formularz został wyczyszczony. Karta gościa jest całkowicie pusta.');
+    setSaveSuccessMessage(
+      isEng
+        ? 'Form cleared. Guest card is completely blank.'
+        : 'Formularz został wyczyszczony. Karta gościa jest całkowicie pusta.'
+    );
     setTimeout(() => setSaveSuccessMessage(null), 3500);
   };
 
@@ -389,34 +375,6 @@ export const TabletFiller: React.FC<TabletFillerProps> = ({
               title={isEng ? 'Zoom in' : 'Powiększ'}
             >
               <ZoomIn className="w-3.5 h-3.5" />
-            </button>
-          </div>
-
-          {/* ENG / PL Language Toggle */}
-          <div className="flex items-center bg-stone-100 p-0.5 rounded-xl border border-stone-200">
-            <button
-              type="button"
-              onClick={() => handleToggleLang('PL')}
-              className={`px-2.5 py-1 text-xs font-bold rounded-lg transition-all cursor-pointer ${
-                lang === 'PL'
-                  ? 'bg-stone-900 text-white shadow-2xs'
-                  : 'text-stone-500 hover:text-stone-800'
-              }`}
-              title="Przełącz na język polski"
-            >
-              PL
-            </button>
-            <button
-              type="button"
-              onClick={() => handleToggleLang('ENG')}
-              className={`px-2.5 py-1 text-xs font-bold rounded-lg transition-all cursor-pointer ${
-                lang === 'ENG'
-                  ? 'bg-stone-900 text-white shadow-2xs'
-                  : 'text-stone-500 hover:text-stone-800'
-              }`}
-              title="Switch to English"
-            >
-              ENG
             </button>
           </div>
 
